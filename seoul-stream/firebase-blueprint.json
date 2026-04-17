@@ -1,0 +1,32 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Information about a user and their preferences",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "User's email address"
+        },
+        "myList": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of drama IDs favorited by the user"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last time the user profile was updated"
+        }
+      },
+      "required": ["email", "myList"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and favorite lists"
+    }
+  }
+}
